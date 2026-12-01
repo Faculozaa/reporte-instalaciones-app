@@ -7,7 +7,7 @@ import streamlit as st
 import historial
 from componentes import (
     DIAS_SEMANA, MAXIMO_BARRAS, encabezado, estilos, grafico_por_dia, grafico_ranking, linea_ok, miles, periodo_en_palabras,
-    seccion, tabla, tira,
+    seccion, tabla, tira, vista_celular,
 )
 from procesamiento import (
     cierres_por_tecnico,
@@ -373,10 +373,55 @@ def mostrar_detalle(reporte):
                        mime=MIME_EXCEL, type="primary", icon=":material/download:")
 
 
+def filtrar(reporte, fechas, centros, tipos, tecnicos):
+    """Las órdenes que cumplen todos los filtros. Una lista vacía = sin filtrar.
+    El técnico se busca en "Técnico" y en "Técnico adi" (hay órdenes que solo tienen una adicional)."""
+    dia = pd.to_datetime(reporte["Fecha cierre"]).dt.date
+    quedan = dia.between(fechas[0], fechas[-1])
+    if centros:
+        quedan &= reporte["CT específico"].isin(centros)
+    if tipos:
+        quedan &= reporte["Tipo tarea"].isin(tipos)
+    if tecnicos:
+        en_adicional = reporte["Técnico adi"].fillna("").str.split(" / ").apply(lambda nombres: bool(set(nombres) & set(tecnicos)))
+        quedan &= reporte["Técnico"].isin(tecnicos) | en_adicional
+    return reporte[quedan]
+
+
+def opciones(reporte, *columnas):
+    nombres = set()
+    for columna in columnas:
+        for valor in reporte[columna].dropna():
+            nombres.update(valor.split(" / "))
+    return sorted(nombres)
+
+
 def mostrar_dinamica(reporte):
-    columna_selector, _ = st.columns([1, 2])
+    # En PC, los filtros en una sola fila; en la vista para celular no entran y van en dos.
+    if vista_celular():
+        columna_selector, columna_fechas = st.columns(2)
+        columna_centro, columna_tipo, columna_tecnico = st.columns(3)
+    else:
+        columna_selector, columna_fechas, columna_centro, columna_tipo, columna_tecnico = st.columns([1.1, 1.5, 1, 1, 1.2])
     opcion = columna_selector.selectbox("Agrupar por", list(AGRUPACIONES))
     agrupar_por, nombre = AGRUPACIONES[opcion], opcion.lower()
+
+    primero, ultimo = pd.to_datetime(reporte["Fecha cierre"]).min().date(), pd.to_datetime(reporte["Fecha cierre"]).max().date()
+    fechas = columna_fechas.date_input("Fechas", value=(primero, ultimo), min_value=primero, max_value=ultimo,
+                                       format="DD/MM/YYYY")
+    centros = columna_centro.multiselect("Centro técnico", opciones(reporte, "CT específico"), placeholder="Todos")
+    # Sin el "Op - " del CRM: en la etiqueta del filtro elegido entra poco texto.
+    tipos = columna_tipo.multiselect("Tipo de tarea", opciones(reporte, "Tipo tarea"), placeholder="Todos",
+                                     format_func=lambda tipo: tipo.removeprefix("Op - "))
+    tecnicos = columna_tecnico.multiselect("Técnico", opciones(reporte, "Técnico", "Técnico adi"), placeholder="Todos")
+
+    filtrado = filtrar(reporte, fechas or (primero, ultimo), centros, tipos, tecnicos)
+    if len(filtrado) < len(reporte):
+        st.caption(f"Con estos filtros quedan {miles(len(filtrado))} de {plural(len(reporte), 'orden', 'órdenes')}.")
+    if filtrado.empty:
+        st.info("No hay órdenes con estos filtros. Probá sacando alguno.")
+        return
+    reporte = filtrado
 
     datos = reporte.copy()
     datos[agrupar_por] = datos[agrupar_por].fillna("(sin dato)")
