@@ -3,6 +3,7 @@
 Identidad (23/11): un "parte de producción". Letra Archivo (ancha para titulares y cifras), tinta azul petróleo
 sacada del turquesa de Mundo, secciones separadas por líneas finas en vez de tarjetas.
 """
+import json
 from html import escape
 
 import altair as alt
@@ -99,7 +100,89 @@ def estilos():
     {reglas_celular}
     {pestana_oscura}
     .tc-ok b {{ color:{c["ok"]}; font-weight:700; margin-right:0.35rem; }}
+    /* El traductor no muestra nada: sin esto, su lugar vacío corre la página 16 px para abajo. */
+    [data-testid=stElementContainer]:has(.tc-traductor) {{ display:none; }}
     </style>""")
+    traducir_streamlit()
+
+
+# Textos fijos de Streamlit que vienen en inglés (Streamlit no trae opción de idioma).
+# Se cambian solo si el texto es exactamente este: los datos de la app no se tocan.
+TEXTOS_STREAMLIT = {
+    # Cargador de archivos
+    "Upload": "Subir", "Add files": "Agregar archivos", "file upload": "Subir archivo",
+    "Drag and drop a file here": "Arrastrá un archivo acá", "Drag and drop files here": "Arrastrá los archivos acá",
+    # Filtros y fechas
+    "Select all": "Elegir todos", "Clear all": "Borrar todo", "Clear": "Borrar", "No results": "Sin resultados",
+    "Choose an option": "Elegí una opción", "Choose date range": "Elegir fechas", "Open": "Abrir",
+    "Next month": "Mes siguiente", "Previous month": "Mes anterior", "Dismiss": "Cerrar",
+    # Botones de gráficos y tablas
+    "Show data": "Ver datos", "Show chart": "Ver gráfico", "Download as PNG": "Descargar como imagen",
+    "Download as CSV": "Descargar como CSV", "Fullscreen": "Pantalla completa",
+    "Close fullscreen": "Salir de pantalla completa", "Exit fullscreen": "Salir de pantalla completa",
+    "Show/hide columns": "Mostrar u ocultar columnas", "Search": "Buscar",
+    # Menús
+    "Skip to main content": "Saltar al contenido", "Expand sidebar": "Abrir menú", "Collapse sidebar": "Cerrar menú",
+    "Sidebar": "Menú lateral", "App pages": "Páginas", "Main menu": "Menú", "Theme": "Tema",
+    "System": "Automático", "Light": "Claro", "Dark": "Oscuro",
+    "Rerun": "Volver a cargar", "Clear cache": "Borrar caché", "Print": "Imprimir", "Record screen": "Grabar pantalla",
+}
+# Textos que llevan un dato adentro: (patrón, reemplazo). $1 es la parte que se copia tal cual.
+PATRONES_STREAMLIT = [
+    (r"^(\d+(?:\.\d+)?)MB per file$", "Hasta $1 MB por archivo"),
+    (r"^Help for (.+)$", "Ayuda: $1"),
+    (r"^Choose date range, (.+)$", "Elegir fechas, $1"),
+    (r"^day, (.+)$", "día, $1"), (r"^month, (.+)$", "mes, $1"), (r"^year, (.+)$", "año, $1"),
+    (r"^(.+) start date$", "$1, desde"), (r"^(.+) end date$", "$1, hasta"),
+    (r"^(\d+) options? available\.$", "$1 opciones disponibles."),
+    (r"^(.+) files are not allowed\.$", "Ese archivo no es un Excel (.xlsx). Subí el archivo en Excel."),
+    (r"^File must be (.+) or smaller\.$", "El archivo tiene que pesar $1 o menos."),
+]
+
+# Corre en el navegador: cambia los textos al aparecer (también los carteles que salen al pasar el mouse)
+# y marca la página en castellano para los lectores de pantalla.
+_TRADUCTOR = """<div class="tc-traductor"></div><script>
+(() => {
+  if (window.tcTraductor) return;
+  window.tcTraductor = true;
+  const fijos = FIJOS;
+  const patrones = PATRONES.map(([p, r]) => [new RegExp(p), r]);
+  const atributos = ["aria-label", "title", "placeholder"];
+  const traducir = (texto) => {
+    const limpio = (texto || "").trim();
+    if (!limpio) return null;
+    if (fijos[limpio]) return texto.replace(limpio, fijos[limpio]);
+    for (const [p, r] of patrones) if (p.test(limpio)) return texto.replace(limpio, limpio.replace(p, r));
+    return null;
+  };
+  const repasar = () => {
+    const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = textos.nextNode(); n; n = textos.nextNode()) {
+      if (n.parentElement && n.parentElement.closest("script, style")) continue;
+      const nuevo = traducir(n.nodeValue);
+      if (nuevo) n.nodeValue = nuevo;
+    }
+    document.querySelectorAll("[aria-label],[title],[placeholder]").forEach((e) => atributos.forEach((a) => {
+      const nuevo = traducir(e.getAttribute(a));
+      if (nuevo) e.setAttribute(a, nuevo);
+    }));
+    document.documentElement.lang = "es";
+  };
+  let pendiente = false;
+  new MutationObserver(() => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => { pendiente = false; repasar(); });
+  }).observe(document.body, {subtree: true, childList: true, characterData: true,
+                             attributes: true, attributeFilter: atributos});
+  repasar();
+})();
+</script>"""
+
+
+def traducir_streamlit():
+    st.html(_TRADUCTOR.replace("FIJOS", json.dumps(TEXTOS_STREAMLIT))
+            .replace("PATRONES", json.dumps(PATRONES_STREAMLIT)), unsafe_allow_javascript=True)
 
 
 def encabezado(titular, bajada=None):
