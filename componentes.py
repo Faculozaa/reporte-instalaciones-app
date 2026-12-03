@@ -61,7 +61,16 @@ def estilos():
       .tc-cifra:nth-child(n+3) {{ border-top:1px solid {c["linea"]}; }}
       .tc-valor {{ font-size:1.6rem; }}
       .tc-tira-secundaria .tc-valor {{ font-size:1.4rem; }}
+      /* Cosas para tocar con el dedo: al menos 44 px de alto (menú, interruptor y filtros). */
+      [data-testid=stSidebarNavLink] {{ min-height:44px; }}
+      [data-testid=stCheckbox] label {{ min-height:44px; align-items:center; }}
+      [data-testid=stMultiSelect] [role=group], [data-testid=stSelectbox] [role=group],
+      [data-testid=stDateInputField], [data-testid=stTextInputRootElement] {{ min-height:44px; }}
     """ if vista_celular() else ""
+    # Modo oscuro: el turquesa de los botones (#00838F) como texto de la pestaña elegida no se lee bien (3,8:1);
+    # el de la marca da unos 6:1. En modo claro el de los botones ya alcanza.
+    pestana_oscura = (f'[data-testid=stTab][aria-selected=true], [data-testid=stTab][aria-selected=true] p '
+                      f'{{ color:{c["barras"]}; }}') if st.context.theme.type == "dark" else ""
     st.html(f"""<style>
     /* Titular y títulos de sección son títulos de verdad (h1 y h2) para los lectores de pantalla, sin el estilo de Streamlit.
        Ojo: nunca escribir algo con forma de etiqueta (signos menor y mayor) dentro de este bloque: Streamlit lo borra entero. */
@@ -88,6 +97,7 @@ def estilos():
     .tc-seccion-nota {{ font-size:0.88rem; color:{c["suave"]}; line-height:1.45; margin-top:0.2rem; max-width:80ch; }}
     .tc-ok {{ color:{c["tinta"]}; font-size:0.95rem; margin:0.2rem 0; }}
     {reglas_celular}
+    {pestana_oscura}
     .tc-ok b {{ color:{c["ok"]}; font-weight:700; margin-right:0.35rem; }}
     </style>""")
 
