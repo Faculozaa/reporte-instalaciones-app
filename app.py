@@ -498,6 +498,28 @@ def pagina_reportes():
         mostrar_dinamica(reporte)
 
 
+def listado_en_pantalla(vista):
+    """El listado de técnicos como se ve en pantalla (el Excel descargado no cambia): primero el nombre y las tareas
+    del período; después lo que el CRM trae de un solo día; al final el correo y el ID.
+    Devuelve la tabla y el día de las columnas "del día" (el más común entre los últimos cierres), o None."""
+    pantalla = vista.drop(columns=["Ultima hora cierre"], errors="ignore").copy()
+    if actividad is not None and not actividad.empty:
+        # Mismo cruce que cierres_por_tecnico: por correo, porque el nombre puede venir escrito distinto.
+        cierres = actividad["Correo Técnico Cierre"].str.lower().value_counts()
+        pantalla["Tareas del período"] = pantalla["Correo"].str.lower().map(cierres).fillna(0).astype(int)
+    if "Ultima fecha/hora cierre" in pantalla:
+        pantalla["Ultima fecha/hora cierre"] = pd.to_datetime(pantalla["Ultima fecha/hora cierre"],
+                                                              format="%d/%m/%Y %H:%M:%S", errors="coerce")
+    dias = pantalla.get("Ultima fecha/hora cierre", pd.Series(dtype="datetime64[ns]")).dt.date.dropna()
+    dia = dias.mode().iloc[0] if not dias.empty else None
+    primero = ["Nombre Tecnico", "Tareas del período", "CT General", "CT Original", "Estado inicio",
+               "Cantidad tareas cerradas", "Instalaciones", "SSTT", "PV", "Ultima fecha/hora cierre"]
+    ultimo = ["Correo", "Tecnico ID"]
+    medio = [c for c in pantalla.columns if c not in primero + ultimo]
+    orden = [c for c in primero + medio + ultimo if c in pantalla.columns]
+    return pantalla[orden], dia
+
+
 def pagina_tecnicos():
     if tecnicos is None:
         encabezado("Técnicos")
@@ -534,8 +556,16 @@ def pagina_tecnicos():
         coincide = coincide | vista["Correo"].astype(str).str.lower().str.contains(texto, regex=False)
         vista = vista[coincide]
 
-    seccion("Listado de técnicos", f"Se muestran {plural(len(vista), 'técnico', 'técnicos')}.")
-    tabla(vista, alto=520)
+    pantalla, dia = listado_en_pantalla(vista)
+    nota = f"Se muestran {plural(len(vista), 'técnico', 'técnicos')}."
+    if "Tareas del período" in pantalla:
+        desde, hasta = actividad["Fecha Cierre"].min(), actividad["Fecha Cierre"].max()
+        nota += (f" Las tareas del período son {'el' if desde.date() == hasta.date() else 'del'} "
+                 f"{periodo_en_palabras(desde, hasta)}.")
+    nota += (f" Las columnas \"del día\" son del {dia:%d-%m}, como las trae el CRM." if dia
+             else " Las columnas \"del día\" son del día del archivo, como las trae el CRM.")
+    seccion("Listado de técnicos", nota)
+    tabla(pantalla, alto=520)
     st.download_button("Descargar en Excel", data=a_excel(vista), file_name="tecnicos.xlsx",
                        mime=MIME_EXCEL, icon=":material/download:")
 

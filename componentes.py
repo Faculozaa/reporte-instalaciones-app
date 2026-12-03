@@ -356,17 +356,29 @@ ETIQUETAS = {
     "CT Original": "CT original",
     "Tecnico ID": "ID",
     "Estado inicio": "Inicio de labores",
+    # Técnicos: las columnas del CRM son de un solo día (el del archivo); "del día" lo distingue del período.
     "Cantidad tareas cerradas": "Tareas del día",
-    "Instalaciones": "Instalaciones",
-    "Ultima hora cierre": "Último cierre",
-    "Ultima fecha/hora cierre": "Fecha del último cierre",
+    "Instalaciones": "Instalaciones del día",
+    "SSTT": "Servicio técnico del día",
+    "PV": "PV del día",
+    "Ultima fecha/hora cierre": "Último cierre",
 }
 
-COLUMNAS_NUMERICAS = {"Deco adi", "Router", "APK", "OF", "Tareas", "Cantidad tareas cerradas", "Instalaciones", "SSTT", "PV"}
+# Ayuda que aparece al pasar el mouse por el encabezado de la columna.
+AYUDAS = {
+    "Tareas del período": "Altas, altas adicionales, traslados y cambios de plan cerrados en el período del archivo, "
+                          "sin servicio técnico. Es el mismo conteo de Reportes.",
+    "SSTT": "Visitas de servicio técnico (SSTT, por falla del servicio). No entran en el reporte.",
+    "PV": "Así viene del CRM.",
+}
+
+COLUMNAS_NUMERICAS = {"Deco adi", "Router", "APK", "OF", "Tareas", "Tareas del período", "Cantidad tareas cerradas",
+                      "Instalaciones", "SSTT", "PV"}
+COLUMNAS_FECHA_HORA = {"Ultima fecha/hora cierre"}
 
 # Ancho en píxeles de las columnas de texto largo, para que no se corten.
 ANCHOS = {"Fecha cierre": 115, "CT General": 115, "CT Original": 135, "Tecnico ID": 70, "Cod OF": 135, "MTA": 135, "Tipo tarea": 190, "Motivo": 230, "Técnico": 250, "Técnico adi": 200, "MTA adi": 150,
-          "Nombre Tecnico": 250, "Correo": 280, "Ultima fecha/hora cierre": 170}
+          "Nombre Tecnico": 250, "Correo": 280, "Ultima fecha/hora cierre": 140}
 
 
 def tabla(datos, alto=None):
@@ -376,14 +388,17 @@ def tabla(datos, alto=None):
         alto = min(alto, 380)  # en el celular, tablas más bajas para no tener que deslizar tanto
     config = {}
     for col in vista.columns:
-        etiqueta = ETIQUETAS.get(col, col)
+        etiqueta, ayuda = ETIQUETAS.get(col, col), AYUDAS.get(col)
         if col == "Fecha cierre":
             vista[col] = pd.to_datetime(vista[col])
-            config[col] = st.column_config.DateColumn(etiqueta, format="DD-MM-YYYY", width=ANCHOS.get(col))
+            config[col] = st.column_config.DateColumn(etiqueta, format="DD-MM-YYYY", width=ANCHOS.get(col), help=ayuda)
+        elif col in COLUMNAS_FECHA_HORA:
+            config[col] = st.column_config.DatetimeColumn(etiqueta, format="DD-MM-YYYY HH:mm", width=ANCHOS.get(col),
+                                                          help=ayuda)
         elif col in COLUMNAS_NUMERICAS:
-            config[col] = st.column_config.NumberColumn(etiqueta, format="localized")
+            config[col] = st.column_config.NumberColumn(etiqueta, format="localized", help=ayuda)
         else:
             if not pd.api.types.is_numeric_dtype(vista[col]):
                 vista[col] = vista[col].astype(object).where(vista[col].notna(), "")
-            config[col] = st.column_config.Column(etiqueta, width=ANCHOS.get(col))
+            config[col] = st.column_config.Column(etiqueta, width=ANCHOS.get(col), help=ayuda)
     st.dataframe(vista, hide_index=True, width="stretch", column_config=config, **({"height": alto} if alto else {}))
