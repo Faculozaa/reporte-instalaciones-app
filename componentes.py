@@ -52,7 +52,16 @@ def vista_celular():
 
 def estilos():
     """Clases de las piezas propias. Se llama una vez por recarga, antes de dibujar la página."""
-    c = colores()
+    # Cada color va como light-dark(claro, oscuro): el navegador elige según el tema en el momento.
+    # Antes se elegía en Python y, al cambiar de tema con la app abierta, el texto quedaba casi invisible
+    # hasta que la app se volvía a dibujar (Streamlit marca color-scheme en el contenedor de la app).
+    c = {clave: f'light-dark({PALETA["light"][clave]}, {PALETA["dark"][clave]})' for clave in PALETA["light"]}
+    # Los gráficos (SVG de Vega) traen el color del tema con que se dibujaron, como atributo fill o stroke.
+    # Una regla CSS gana sobre ese atributo: se busca cada color de la paleta y se cambia por su par.
+    colores_graficos = "\n".join(
+        f'.vega-embed [{atributo}="{PALETA["light"][clave]}" i], .vega-embed [{atributo}="{PALETA["dark"][clave]}" i] '
+        f'{{ {atributo}:{c[clave]}; }}'
+        for clave in ("tinta", "suave", "linea", "barras") for atributo in ("fill", "stroke"))
     # Vista para celular: la tira pasa a dos columnas parejas (líneas entre filas, no entre columnas),
     # titular y cifras más chicos. En la vista de PC no se aplica, aunque la pantalla sea angosta.
     reglas_celular = f"""
@@ -68,10 +77,10 @@ def estilos():
       [data-testid=stMultiSelect] [role=group], [data-testid=stSelectbox] [role=group],
       [data-testid=stDateInputField], [data-testid=stTextInputRootElement] {{ min-height:44px; }}
     """ if vista_celular() else ""
-    # Modo oscuro: el turquesa de los botones (#00838F) como texto de la pestaña elegida no se lee bien (3,8:1);
-    # el de la marca da unos 6:1. En modo claro el de los botones ya alcanza.
-    pestana_oscura = (f'[data-testid=stTab][aria-selected=true], [data-testid=stTab][aria-selected=true] p '
-                      f'{{ color:{c["barras"]}; }}') if st.context.theme.type == "dark" else ""
+    # Pestaña elegida: en claro, el turquesa de los botones (#007A85, primaryColor de config.toml). En oscuro, el de
+    # los botones (#00838F) no se lee bien como texto (3,8:1); el de la marca da unos 6:1.
+    pestana = (f'[data-testid=stTab][aria-selected=true], [data-testid=stTab][aria-selected=true] p '
+               f'{{ color:light-dark(#007A85, {PALETA["dark"]["barras"]}); }}')
     st.html(f"""<style>
     /* Titular y títulos de sección son títulos de verdad (h1 y h2) para los lectores de pantalla, sin el estilo de Streamlit.
        Ojo: nunca escribir algo con forma de etiqueta (signos menor y mayor) dentro de este bloque: Streamlit lo borra entero. */
@@ -98,7 +107,16 @@ def estilos():
     .tc-seccion-nota {{ font-size:0.88rem; color:{c["suave"]}; line-height:1.45; margin-top:0.2rem; max-width:80ch; }}
     .tc-ok {{ color:{c["tinta"]}; font-size:0.95rem; margin:0.2rem 0; }}
     {reglas_celular}
-    {pestana_oscura}
+    {pestana}
+    {colores_graficos}
+    /* Filtros con varias opciones: Streamlit pone lo elegido en una sola fila y lo corta con puntos suspensivos
+       (en una columna angosta, "Traslado de domicilio" quedaba como "…"). Ahora baja de renglón y se lee entero. */
+    [data-testid=stMultiSelect] [role=group] {{ height:auto; max-height:none; }}
+    [data-testid=stMultiSelectTagsContainer] {{ flex-wrap:wrap; overflow:visible; height:auto; min-width:0;
+                                               row-gap:0.25rem; }}
+    [data-testid=stMultiSelectTagsContainer] [data-tag] {{ max-width:100%; height:auto; min-height:1.75rem; }}
+    [data-testid=stMultiSelectTagsContainer] [data-tag] span[title] {{ white-space:normal; overflow:visible;
+                                                                      text-overflow:clip; line-height:1.25; }}
     .tc-ok b {{ color:{c["ok"]}; font-weight:700; margin-right:0.35rem; }}
     /* El traductor no muestra nada: sin esto, su lugar vacío corre la página 16 px para abajo. */
     [data-testid=stElementContainer]:has(.tc-traductor) {{ display:none; }}

@@ -415,9 +415,16 @@ def mostrar_dinamica(reporte):
                                      format_func=lambda tipo: tipo.removeprefix("Op - "))
     tecnicos = columna_tecnico.multiselect("Técnico", opciones(reporte, "Técnico", "Técnico adi"), placeholder="Todos")
 
-    filtrado = filtrar(reporte, fechas or (primero, ultimo), centros, tipos, tecnicos)
-    if len(filtrado) < len(reporte):
-        st.caption(f"Con estos filtros quedan {miles(len(filtrado))} de {plural(len(reporte), 'orden', 'órdenes')}.")
+    fechas = fechas or (primero, ultimo)
+    filtrado = filtrar(reporte, fechas, centros, tipos, tecnicos)
+    # Lo elegido se escribe entero: en la etiqueta del filtro no siempre entra.
+    elegidos = [", ".join(centros), ", ".join(tipo.removeprefix("Op - ") for tipo in tipos), ", ".join(tecnicos)]
+    if (fechas[0], fechas[-1]) != (primero, ultimo):
+        elegidos.insert(0, f"el {fechas[0]:%d-%m}" if fechas[0] == fechas[-1] else f"del {fechas[0]:%d-%m} al {fechas[-1]:%d-%m}")
+    elegidos = [texto for texto in elegidos if texto]
+    if elegidos:
+        st.caption(f"Filtrado por: {'; '.join(elegidos)}. "
+                   f"Quedan {miles(len(filtrado))} de {plural(len(reporte), 'orden', 'órdenes')}.")
     if filtrado.empty:
         st.info("No hay órdenes con estos filtros. Probá sacando alguno.")
         return
