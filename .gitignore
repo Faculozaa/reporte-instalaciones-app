@@ -6,3 +6,5 @@ __pycache__/
 CLAUDE.md
 .claude/
 *.db
+# Excepción: guía de diseño de impeccable (sin datos ni claves)
+!.impeccable/design.json

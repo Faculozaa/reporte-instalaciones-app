@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T21:23:19+00:00",
+  "title": "Design System: Operaciones Telconet",
+  "extensions": {
+    "colorMeta": {
+      "accion": {
+        "role": "primary",
+        "displayName": "Turquesa de acción",
+        "canonical": "#007A85",
+        "tonalRamp": [
+          "#10393C",
+          "#136A72",
+          "#0FA1AE",
+          "#03DEF2",
+          "#3FE4F3",
+          "#83E3EC",
+          "#BEEAEE",
+          "#ECF7F8"
+        ]
+      },
+      "accion-oscuro": {
+        "role": "primary",
+        "displayName": "Turquesa de acción nocturno",
+        "canonical": "#00838F",
+        "tonalRamp": [
+          "#10393C",
+          "#136A72",
+          "#0FA1AE",
+          "#03DEF2",
+          "#3FE4F3",
+          "#83E3EC",
+          "#BEEAEE",
+          "#ECF7F8"
+        ]
+      },
+      "turquesa-marca": {
+        "role": "primary",
+        "displayName": "Turquesa Mundo",
+        "canonical": "#00A9B7",
+        "tonalRamp": [
+          "#10393C",
+          "#136A72",
+          "#0FA2AE",
+          "#03E0F2",
+          "#3FE5F3",
+          "#83E4EC",
+          "#BEEBEE",
+          "#ECF7F8"
+        ]
+      },
+      "barras": {
+        "role": "primary",
+        "displayName": "Turquesa de datos",
+        "canonical": "#0096A3",
+        "tonalRamp": [
+          "#10393C",
+          "#136A72",
+          "#0FA1AE",
+          "#03DFF2",
+          "#3FE4F3",
+          "#83E4EC",
+          "#BEEBEE",
+          "#ECF7F8"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta petróleo",
+        "canonical": "#102A33",
+        "tonalRamp": [
+          "#1B2C32",
+          "#2A4E5B",
+          "#357388",
+          "#3C99B9",
+          "#6AB0C8",
+          "#9CC5D3",
+          "#CADCE3",
+          "#EFF4F5"
+        ]
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#56686F",
+        "tonalRamp": [
+          "#232729",
+          "#3C4548",
+          "#546368",
+          "#6B818A",
+          "#8E9EA4",
+          "#B1BBBE",
+          "#D3D8D9",
+          "#F2F3F3"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#D5DFE2",
+        "tonalRamp": [
+          "#22282A",
+          "#3A474B",
+          "#50666D",
+          "#658690",
+          "#89A2A9",
+          "#AEBDC1",
+          "#D2D9DB",
+          "#F1F3F3"
+        ]
+      },
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Fondo",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5E5E5E",
+          "#7A7A7A",
+          "#999999",
+          "#B8B8B8",
+          "#D6D6D6",
+          "#F2F2F2"
+        ]
+      },
+      "fondo-secundario": {
+        "role": "neutral",
+        "displayName": "Fondo secundario",
+        "canonical": "#EEF3F4",
+        "tonalRamp": [
+          "#21292B",
+          "#38494C",
+          "#4D6A6F",
+          "#618B94",
+          "#86A6AC",
+          "#ACBFC3",
+          "#D1DADB",
+          "#F1F3F4"
+        ]
+      },
+      "correcto": {
+        "role": "status",
+        "displayName": "Correcto",
+        "canonical": "#1E7F4F",
+        "tonalRamp": [
+          "#193426",
+          "#255F43",
+          "#2D905F",
+          "#31C47B",
+          "#62D09A",
+          "#97D8B8",
+          "#C7E5D6",
+          "#EFF6F2"
+        ]
+      },
+      "noche-fondo": {
+        "role": "neutral",
+        "displayName": "Noche, fondo",
+        "canonical": "#0E1D22",
+        "tonalRamp": [
+          "#1D2B2F",
+          "#2F4C56",
+          "#3D6F80",
+          "#4993AC",
+          "#74ACBE",
+          "#A2C3CD",
+          "#CCDBE0",
+          "#F0F3F5"
+        ]
+      },
+      "noche-fondo-secundario": {
+        "role": "neutral",
+        "displayName": "Noche, fondo secundario",
+        "canonical": "#15282E",
+        "tonalRamp": [
+          "#1E2B2F",
+          "#314B54",
+          "#416E7C",
+          "#4E92A7",
+          "#78AABA",
+          "#A4C2CB",
+          "#CDDBDF",
+          "#F0F3F4"
+        ]
+      },
+      "noche-tinta": {
+        "role": "neutral",
+        "displayName": "Noche, tinta",
+        "canonical": "#E3ECEE",
+        "tonalRamp": [
+          "#212A2C",
+          "#374A4E",
+          "#4B6B72",
+          "#5D8D98",
+          "#83A7AF",
+          "#ABC0C4",
+          "#D0DADC",
+          "#F1F3F4"
+        ]
+      },
+      "noche-tinta-suave": {
+        "role": "neutral",
+        "displayName": "Noche, tinta suave",
+        "canonical": "#93A7AD",
+        "tonalRamp": [
+          "#232829",
+          "#3C4649",
+          "#536469",
+          "#6A838B",
+          "#8DA0A5",
+          "#B0BBBF",
+          "#D3D8DA",
+          "#F1F3F3"
+        ]
+      },
+      "noche-linea": {
+        "role": "neutral",
+        "displayName": "Noche, línea",
+        "canonical": "#24393F",
+        "tonalRamp": [
+          "#202A2C",
+          "#35494F",
+          "#496A74",
+          "#5A8D9B",
+          "#81A7B1",
+          "#A9C0C6",
+          "#D0DADD",
+          "#F1F3F4"
+        ]
+      },
+      "noche-correcto": {
+        "role": "status",
+        "displayName": "Noche, correcto",
+        "canonical": "#4CC38A",
+        "tonalRamp": [
+          "#1B3127",
+          "#2B5A43",
+          "#378660",
+          "#3FB67D",
+          "#6CC69B",
+          "#9DD2B9",
+          "#CAE2D7",
+          "#EFF5F2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Titular en frase",
+        "purpose": "El h1 de cada página, con la cifra principal adentro."
+      },
+      "headline": {
+        "displayName": "Cifra",
+        "purpose": "Números de la tira de cifras."
+      },
+      "title": {
+        "displayName": "Título de sección",
+        "purpose": "h2 de cada sección, sin mayúsculas."
+      },
+      "body": {
+        "displayName": "Bajada",
+        "purpose": "Texto de apoyo debajo del titular y notas de sección."
+      },
+      "label": {
+        "displayName": "Nombre de cifra",
+        "purpose": "Qué mide cada cifra."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "vista-celular",
+        "value": "elegida a mano (interruptor o ?vista=celular), no por ancho de pantalla"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Una sola acción principal por pantalla.",
+      "html": "<button class=\"ds-btn-primary\">Usar estos archivos</button>",
+      "css": ".ds-btn-primary{font-family:Archivo,sans-serif;background:#007A85;color:#fff;border:1px solid #007A85;border-radius:0.3rem;padding:0.45rem 0.9rem;font-size:0.95rem;cursor:pointer;transition:background .15s}.ds-btn-primary:hover{background:#00666F}.ds-btn-primary:focus-visible{outline:2px solid #00A9B7;outline-offset:2px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Descargas y acciones secundarias.",
+      "html": "<button class=\"ds-btn\">Descargar en Excel</button>",
+      "css": ".ds-btn{font-family:Archivo,sans-serif;background:#fff;color:#102A33;border:1px solid #D5DFE2;border-radius:0.3rem;padding:0.45rem 0.9rem;font-size:0.95rem;cursor:pointer}.ds-btn:hover{border-color:#007A85;color:#007A85}.ds-btn:focus-visible{outline:2px solid #00A9B7;outline-offset:2px}"
+    },
+    {
+      "name": "Titular en frase",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Encabezado de cada página.",
+      "html": "<div class=\"ds-marca\">Operaciones Telconet</div><h1 class=\"ds-titular\">Del 2 al 12 de noviembre se cerraron 2.511 tareas</h1><p class=\"ds-bajada\">Altas, altas adicionales, traslados y cambios de plan, sin SSTT.</p>",
+      "css": ".ds-marca{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:0.95rem;color:#102A33}.ds-titular{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:700;color:#102A33;font-size:2.1rem;line-height:1.12;letter-spacing:-0.01em;max-width:30ch;margin:0.4rem 0 0.55rem}.ds-bajada{font-family:Archivo,sans-serif;color:#56686F;font-size:0.95rem;line-height:1.5;margin:0}"
+    },
+    {
+      "name": "Tira de cifras",
+      "kind": "custom",
+      "refersTo": "cifra",
+      "description": "Entre 2 y 5 cifras clave arriba del detalle. Vacío se ve como —.",
+      "html": "<div class=\"ds-tira\"><div class=\"ds-cifra\"><div class=\"ds-valor\">2.250</div><div class=\"ds-nombre\">Altas</div><div class=\"ds-detalle\">90 % de las tareas</div></div><div class=\"ds-cifra\"><div class=\"ds-valor\">168</div><div class=\"ds-nombre\">Traslados</div><div class=\"ds-detalle\">y 26 cambios de plan</div></div><div class=\"ds-cifra ds-vacia\"><div class=\"ds-valor\">—</div><div class=\"ds-nombre\">APK</div><div class=\"ds-detalle\">sin archivo</div></div></div>",
+      "css": ".ds-tira{font-family:Archivo,sans-serif;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));border-top:2px solid #102A33;border-bottom:1px solid #D5DFE2}.ds-cifra{padding:0.85rem 1.1rem 0.95rem;border-left:1px solid #D5DFE2}.ds-cifra:first-child{border-left:0;padding-left:0}.ds-valor{font-stretch:112%;font-weight:700;font-size:1.9rem;line-height:1.1;color:#102A33}.ds-vacia .ds-valor{color:#56686F;font-weight:500}.ds-nombre{font-weight:600;font-size:0.92rem;color:#102A33;margin-top:0.3rem}.ds-detalle{font-size:0.85rem;color:#56686F;line-height:1.35;margin-top:0.15rem}"
+    },
+    {
+      "name": "Sección",
+      "kind": "custom",
+      "refersTo": "title",
+      "description": "Título y nota separados por una línea fina, sin recuadro.",
+      "html": "<section class=\"ds-seccion\"><h2 class=\"ds-seccion-titulo\">Tareas cerradas por día</h2><div class=\"ds-seccion-nota\">La línea punteada es el promedio: 251 por día.</div></section>",
+      "css": ".ds-seccion{font-family:Archivo,sans-serif;border-top:1px solid #D5DFE2;padding-top:0.9rem;margin-top:0.5rem}.ds-seccion-titulo{font-weight:650;font-size:1.08rem;color:#102A33;line-height:1.6;margin:0}.ds-seccion-nota{font-size:0.88rem;color:#56686F;line-height:1.45;margin-top:0.2rem}"
+    },
+    {
+      "name": "Cuadre correcto",
+      "kind": "custom",
+      "refersTo": "correcto",
+      "description": "Confirmación de que todo cruza contra el archivo fuente.",
+      "html": "<p class=\"ds-ok\"><b>✓</b>Cruzan todas: 61 APK de 61.</p>",
+      "css": ".ds-ok{font-family:Archivo,sans-serif;color:#102A33;font-size:0.95rem;margin:0.2rem 0}.ds-ok b{color:#1E7F4F;font-weight:700;margin-right:0.35rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El parte de producción",
+    "overview": "Cada página se lee como el parte que escribe un gerente de operaciones: primero una frase con el número que importa, después una tira de cifras y recién después el detalle. El diseño acompaña a los números y no compite con ellos. Es sobrio, denso sin amontonar y corporativo, y los detalles se cuidan con precisión: letra ancha en las cifras, líneas finas y un solo acento.\n\nLa tinta no es negra ni gris: es un azul petróleo sacado del turquesa de Mundo, y el modo oscuro es \"petróleo de noche\", no negro genérico. No hay tarjetas con sombra ni recuadros iguales repetidos. Las secciones se separan con aire y líneas finas.",
+    "keyCharacteristics": [
+      "Titular en frase, con la cifra principal adentro.",
+      "Tira de cifras con una línea gruesa arriba y líneas finas entre cifras.",
+      "Un solo color de acento, el turquesa, y casi todo lo demás neutro.",
+      "Plano: sin sombras, sin degradados, sin 3D.",
+      "Castellano rioplatense en todo, incluidos los textos fijos de Streamlit."
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Acento Único",
+        "section": "colors",
+        "body": "El turquesa aparece en el botón principal, la pestaña elegida y la serie de datos que importa. Ningún otro color decora. Los colores del logo de Mundo (amarillo, naranja, magenta, celeste) no entran en la interfaz."
+      },
+      {
+        "name": "La Regla del Color con Significado",
+        "section": "colors",
+        "body": "Verde, rojo o ámbar solo marcan un estado o una diferencia, y nunca solos: siempre van con texto o un símbolo. Si un color no comunica nada, es gris."
+      },
+      {
+        "name": "La Regla de las Dos Paletas",
+        "section": "colors",
+        "body": "Cada color tiene su valor para modo claro y para modo oscuro, y los de PALETA (componentes.py) tienen que coincidir con .streamlit/config.toml."
+      },
+      {
+        "name": "La Regla de las Minúsculas",
+        "section": "typography",
+        "body": "Nada de etiquetas en MAYÚSCULAS ni de datos separados por \" · \". Las etiquetas se escriben como frases cortas, con comas."
+      },
+      {
+        "name": "La Regla del Miles con Punto",
+        "section": "typography",
+        "body": "Los números van con punto de miles (2.511) en las cifras, los ejes, las etiquetas y las tablas."
+      },
+      {
+        "name": "La Regla de Plano por Defecto",
+        "section": "elevation",
+        "body": "Si algo necesita separarse, se le da aire o una línea fina, nunca una sombra ni una caja con fondo de color."
+      }
+    ],
+    "dos": [
+      "**Do** abrir cada página con una frase que contenga la cifra principal.",
+      "**Do** usar el turquesa de datos (#0096A3) para las barras en modo claro y el turquesa Mundo (#00A9B7) en oscuro.",
+      "**Do** mostrar \"—\" con \"sin archivo\" cuando falta un dato, nunca un 0.",
+      "**Do** escribir los colores para los dos modos y revisar los dos antes de publicar.",
+      "**Do** medir el contraste: 4,5:1 para texto y 3:1 para barras y bordes que comunican algo."
+    ],
+    "donts": [
+      "**Don't** usar sombras, degradados, 3D ni gráficos de torta con muchas porciones.",
+      "**Don't** usar los colores del logo de Mundo (amarillo, naranja, magenta, celeste) en la interfaz.",
+      "**Don't** escribir etiquetas en MAYÚSCULAS ni separar datos con \" · \".",
+      "**Don't** usar emojis decorativos.",
+      "**Don't** pintar el fondo de filas enteras de una tabla sin un motivo puntual.",
+      "**Don't** escribir nada con forma de etiqueta HTML (signo menor seguido de letras o barra) dentro del bloque de estilos de `estilos()`: Streamlit borra el bloque entero sin avisar."
+    ]
+  }
+}
